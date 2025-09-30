@@ -1,22 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My GitHub Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Pokémon Platinum</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
 </head>
 <body>
+    <button onclick="openGame()">Play Pokémon Platinum</button>
 
-<h1>Welcome to my site</h1>
+    <script>
+        function openGame() {
+            const gameUrl = 'https://gamesfrog.com/games/nds/pokemon-platinum-version/#info';
+            const width = screen.width;
+            const height = screen.height;
+            const left = 0;
+            const top = 0;
+            const features = `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=no,toolbar=no,menubar=no,location=no,status=no`;
 
-<button id="openUrlButton" style="padding:10px 20px; font-size:16px; cursor:pointer;">
-  Open URL in Blank Tab
-</button>
-
-<script>
-document.getElementById('openUrlButton').addEventListener('click', function() {
-    let newTab = window.open('about:blank', '_blank');
-    newTab.location.href = 'https://gamesfrog.com/games/nds/pokemon-platinum-version/';
-});
-</script>
-
+            const gameWindow = window.open(gameUrl, '_blank', features);
+            gameWindow.focus();
+        }
+    </script>
 </body>
 </html>
